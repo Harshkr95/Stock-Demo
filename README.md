@@ -40,7 +40,7 @@ src/
 │   └── StockUpdate.jsx      # Form to update a quantity
 ├── Pages/
 │   └── Dashboard.jsx        # State, summary and save logic
-├── data.js                  # Starting product data
+├── Mockdata.js              # Starting product data
 ├── App.jsx
 ├── main.jsx
 └── index.css                # Tailwind import
