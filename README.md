@@ -10,7 +10,6 @@ A small React app for monitoring product stock, updating quantities and spotting
 - Saving state that disables the button to prevent double submits
 - Success and error messages
 - "Simulate save failure" toggle to test error handling
-- Changes persist across reloads using `localStorage`
 - Dark theme with a responsive layout
 
 ## Tech Stack
@@ -68,25 +67,18 @@ Saving is simulated with a 500 ms delay. If it fails, the stock stays unchanged 
 ## Testing Manually
 
 1. Set Rice Bags to `4`. The low-stock count should go from 2 to 3.
-2. Reload the page. The new quantity should remain.
+2. Reload the page. The data should reset to the starting values.
 3. Tick **Simulate save failure** and update any product. An error should appear and the stock should not change.
 4. Untick it and submit again. The update should succeed.
 
-## Resetting the Data
-
-Run this in the browser console, then reload:
-
-```js
-localStorage.removeItem("products");
-```
-
 ## Limitations
 
-- No backend or database; data is stored only in the current browser.
+- No backend or database; data is held in React state and resets on page reload.
 - Products cannot be added or deleted.
 
 ## Possible Improvements
 
+- Persist data across reloads
 - REST API with a database (for example, Express and MongoDB)
 - Add, edit and delete products
 - Search and low-stock filter
