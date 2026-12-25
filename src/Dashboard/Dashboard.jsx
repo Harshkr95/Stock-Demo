@@ -11,7 +11,7 @@ export default function Dashboard() {
   const [simulateFailure, setSimulateFailure] = useState(false);
 
   const lowStockCount = products.filter(
-    (p) => p.quantity <= p.threshold
+    (p) => p.quantity <= p.threshold,
   ).length;
 
   async function updateStock(id, newQuantity) {
@@ -27,9 +27,7 @@ export default function Dashboard() {
       }
 
       setProducts((prev) =>
-        prev.map((p) =>
-          p.id === id ? { ...p, quantity: newQuantity } : p
-        )
+        prev.map((p) => (p.id === id ? { ...p, quantity: newQuantity } : p)),
       );
       setStatus({ type: "success", text: "Stock updated successfully!" });
       return true;
@@ -42,21 +40,21 @@ export default function Dashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 p-4 sm:p-6">
+    <main className="min-h-screen bg-gray-900 p-4 text-gray-100 sm:p-6">
       <div className="mx-auto max-w-4xl">
         <h1 className="mb-2 text-3xl font-bold">Inventory Dashboard</h1>
-        <p className="mb-6 text-gray-600">
+        <p className="mb-6 text-gray-400">
           Monitor and manage your product stock.
         </p>
 
         <div className="mb-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl bg-white p-5 shadow">
+          <div className="rounded-xl bg-gray-800 p-5 shadow">
             <h2 className="text-lg font-semibold">Total Products</h2>
             <p className="text-3xl font-bold">{products.length}</p>
           </div>
-          <div className="rounded-xl bg-white p-5 shadow">
+          <div className="rounded-xl bg-gray-800 p-5 shadow">
             <h2 className="text-lg font-semibold">Low Stock Items</h2>
-            <p className="text-3xl font-bold text-red-600">{lowStockCount}</p>
+            <p className="text-3xl font-bold text-red-400">{lowStockCount}</p>
           </div>
         </div>
 
@@ -86,8 +84,8 @@ export default function Dashboard() {
             role={status.type === "error" ? "alert" : "status"}
             className={`mt-4 rounded-lg p-3 font-medium ${
               status.type === "error"
-                ? "bg-red-100 text-red-700"
-                : "bg-green-100 text-green-700"
+                ? "bg-red-950 text-red-300"
+                : "bg-green-950 text-green-300"
             }`}
           >
             {status.text}
